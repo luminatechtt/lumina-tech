@@ -23,3 +23,4 @@ dialog.msg::backdrop{background:rgb(20 17 15/.6)}
 /* Stop movement for people who ask their device for less of it.
    A page whose movement is part of the design opts out with <html data-keep-motion>. */
 @media(prefers-reduced-motion:reduce){:root:not([data-keep-motion]) *{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@view-transition{navigation:auto}
