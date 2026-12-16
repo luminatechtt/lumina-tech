@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumina Tech</title>
+<meta name="description" content="Lumina Tech sets up ordering, websites and stock records for small businesses in Trinidad and Tobago.">
+<link rel="icon" href="assets/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#11131a;--blue:#1d2bd8;--light:#ffe58f;--mist:#eef0f4;--line:#d4d8e0}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Instrument Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.04;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(42px,5.4vw,76px)}h2{font-size:clamp(34px,4.2vw,56px)}h3{font-size:clamp(25px,2.4vw,32px)}
+p{margin:0}a{color:inherit}img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(52px,7vw,104px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+header{display:flex;align-items:center;gap:8px 30px;padding:16px max(5vw,16px);background:var(--blue);color:#fff}
+.logo{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:600;letter-spacing:-.03em;text-decoration:none;margin-right:auto;white-space:nowrap}.logo svg{width:38px;flex:none}
+header nav{display:flex;gap:26px;white-space:nowrap}header .btn{flex:none}header nav a{text-decoration:none;padding:10px 0}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:8px;border:1px solid transparent;background:var(--light);color:var(--ink);font:600 17px "Instrument Sans","Segoe UI",sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:#fff}
+.btn.line{border-color:#fff;background:transparent;color:#fff}.btn.line:hover{background:#fff;color:var(--ink)}.btn.blue{background:var(--blue);color:#fff}.btn.blue:hover{background:var(--ink)}
+.hero{position:relative;overflow:hidden;background:var(--blue);color:#fff;padding-top:clamp(28px,4vw,60px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(28px,4vw,64px);align-items:end}
+.hero .txt{padding-bottom:clamp(40px,6vw,96px)}.hero p{font-size:20px;max-width:30em;margin:22px 0 30px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0;align-self:end;background:var(--light);border-radius:50vw 50vw 0 0;padding:clamp(44px,5vw,72px) 16px 0;display:grid;justify-items:center}
+/* Live phone */
+.phone{width:min(318px,100%);height:470px;background:#0b0d14;border-radius:38px 38px 0 0;padding:10px 10px 0;box-shadow:0 20px 50px -18px rgb(17 19 26/.7)}
+.screen{height:100%;border-radius:29px 29px 0 0;overflow:hidden;background:#f3eee2;color:var(--ink);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;background:#0d6b4f;color:#fff;padding:14px}.bar i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--light);color:var(--ink);display:grid;place-items:center;font:700 19px "Instrument Sans","Segoe UI",sans-serif}.bar b{display:block;line-height:1.2;overflow-wrap:anywhere}.bar span{font-size:14px}
+.log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
+.log div{max-width:86%;align-self:flex-start;background:#fff;padding:8px 12px;border-radius:4px 14px 14px;font-size:15px;line-height:1.4;white-space:pre-line;overflow-wrap:anywhere}.log .me{align-self:flex-end;background:#cdeec3;border-radius:14px 4px 14px 14px}.log small{display:block;font-size:13px;font-weight:700;color:#0d6b4f}
+.try{max-width:500px;margin-top:30px;padding-top:22px;border-top:1px solid rgb(255 255 255/.45)}.try label{margin-bottom:8px}.try .row{flex-wrap:nowrap}.try input{flex:1}
+.hero .try p{font-size:15px;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:0 24px}.link{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* Pull cord and lights-out game */
+.cord{position:absolute;top:0;right:max(5vw,16px);z-index:2;width:48px;height:104px;padding:0;border:0;background:none;color:#fff;cursor:pointer;transform-origin:50% 0}.cord svg{display:block;margin:auto;height:100%}.cord:active{transform:translateY(10px)}
+#dark{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(circle at var(--x,50vw) var(--y,50vh),transparent 70px,rgb(5 6 14/.55) 150px,rgb(5 6 14/.985) 230px)}
+.out #dark{opacity:1;visibility:visible}.hunt{position:relative}
+.bulb{display:none;position:absolute;right:max(5vw,16px);bottom:14px;width:60px;height:60px;padding:6px;border:0;border-radius:50%;background:var(--ink);cursor:pointer}.out .bulb{display:block}.bulb.lit{background:var(--light)}.bulb.lit path{fill:var(--ink)}.bulb svg{width:100%}
+#game{position:fixed;z-index:60;left:50%;bottom:18px;translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;justify-content:center;padding:12px 14px 12px 20px;border-radius:14px;background:var(--light);color:var(--ink);font-weight:600;box-shadow:0 10px 40px rgb(0 0 0/.4)}#game .btn{min-height:44px;background:var(--ink);color:#fff}
+/* Movement: only when switched on */
+[data-motion=on] .hero figure{animation:sunrise 1.1s cubic-bezier(.2,.8,.2,1) both}[data-motion=on] .log div{animation:pop .3s ease-out both}[data-motion=on] .cord{animation:sway 5s ease-in-out infinite}[data-motion=on] #dark{transition:opacity .5s}
+@keyframes sunrise{from{transform:translateY(55%)}}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.94)}}@keyframes sway{0%,100%{rotate:3deg}50%{rotate:-3deg}}@keyframes rise{from{transform:translateY(70px) scale(.93)}}
+@supports(animation-timeline:view()){[data-motion=on] .pic{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;align-items:end;margin-bottom:clamp(32px,5vw,64px)}.intro p{font-size:19px;max-width:34em}
+.proj{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(20px,4vw,60px);align-items:center;padding-block:clamp(24px,3.4vw,48px);border-top:1px solid var(--line)}
+.proj:nth-child(even){grid-template-columns:1fr 1.45fr}.proj:nth-child(even) .pic{order:2}
+.pic{display:block;border-radius:14px;overflow:hidden;background:var(--mist)}.pic img{width:100%;transition:transform .4s}.pic:hover img{transform:scale(1.015)}
+.proj p{margin:14px 0}.proj .tag{margin:0 0 10px;color:#4b5060;font-size:15px}.proj a:not(.pic){font-weight:600;color:var(--blue);text-underline-offset:5px;display:inline-block;padding:10px 0}
+.offer{background:var(--light)}.offer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px)}
+.price{font-size:clamp(60px,8vw,112px);font-weight:600;letter-spacing:-.055em;line-height:.95;margin:22px 0 10px}
+ul{margin:0;padding:0;list-style:none}.offer li{padding:15px 0;border-bottom:1px solid rgb(17 19 26/.3)}.offer li:first-child{border-top:2px solid var(--ink)}.offer .btn{margin-top:26px}
+.more{margin-top:20px}
+.svc div{display:grid;grid-template-columns:1fr 1.5fr auto;gap:8px 40px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}.svc div>span{font-weight:600}
+.steps{background:var(--mist)}.steps ol{margin:36px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}.steps li{border-top:4px solid var(--blue);padding-top:16px}.steps b{display:block;font-size:21px;margin-bottom:6px;letter-spacing:-.02em}
+.talk{background:var(--blue);color:#fff}.talk .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px)}.talk p{font-size:19px;margin-top:18px;max-width:30em}
+form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:500}input,select,textarea{font:inherit;min-height:52px;padding:10px 14px;border-radius:8px;border:1px solid #fff;background:#fff;color:var(--ink)}
+footer{background:var(--ink);color:#fff;padding:36px max(5vw,16px)}footer .wrap{display:flex;gap:14px 40px;flex-wrap:wrap;align-items:center}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}[hidden]{display:none!important}
+@media(max-width:860px){.hero .wrap,.intro,.proj,.proj:nth-child(even),.offer .wrap,.talk .wrap{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .pic{order:0}.hero .txt{padding-bottom:0}.hero{padding-top:112px}.steps ol{grid-template-columns:1fr 1fr}.svc div{grid-template-columns:1fr}}
+@media(max-width:680px){header nav{display:none}}@media(max-width:560px){.steps ol{grid-template-columns:1fr}header{gap:12px}.logo{font-size:21px;gap:9px}.logo svg{width:32px}header .btn{padding:0 16px;font-size:16px}}
+:root:not([data-motion=on]) *{transition:none!important}:root:not([data-motion=on]){scroll-behavior:auto}
+</style>
+<script>
+// Follow the device's reduced-motion setting unless the visitor has chosen for themselves.
+{ let m; try { m = localStorage.getItem("lumina-motion"); } catch {} document.documentElement.dataset.motion = m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); }
+</script>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 6h16v36h34v16H8z" fill="#fff"/><path d="M30 36V6a30 30 0 0 1 30 30z" fill="#ffe58f"/></svg>Lumina Tech</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">How it works</a></nav>
+  <a class="btn" href="#talk">Get in touch</a>
+</header>
+<main id="top">
+<section class="band hero"><button class="cord" id="cord" type="button" aria-label="Pull the cord to turn the lights off"><svg viewBox="0 0 48 104" aria-hidden="true"><path d="M24 0v66" stroke="currentColor" stroke-width="2"/><path d="M16 66h16l4 22a12 12 0 0 1-24 0z" fill="#ffe58f"/></svg></button><div class="wrap">
+  <div class="txt"><h1>Make it easy for customers to order from you.</h1><p>Lumina Tech sets up messaging, websites and stock records for small businesses in Trinidad and Tobago.</p><div class="row"><a class="btn" href="#work">Try the demos</a><a class="btn line" href="#services">See services</a></div>
+    <form class="try" id="try"><label for="shop">See it with your business name</label><div class="row"><input id="shop" maxlength="28" autocomplete="organization" placeholder="Your business"><button class="btn">Play</button></div>
+    <p><button class="link" type="button" id="share">Copy a link with this name</button><button class="link" type="button" id="motion"></button></p></form></div>
+  <figure aria-label="Preview of a customer ordering by message"><div class="phone"><div class="screen"><div class="bar"><i id="initial" aria-hidden="true"></i><div><b id="shopname"></b><span>Preview</span></div></div><div class="log" id="log" tabindex="0" aria-label="Example conversation"></div></div></div></figure>
+</div></section>
+
+<section class="band hunt" id="work"><button class="bulb" type="button" aria-label="Hidden light 1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a14 14 0 0 1 8 25c-2 2-3 3-3 6H19c0-3-1-4-3-6a14 14 0 0 1 8-25M19 39h10v4H19z" fill="#ffe58f"/></svg></button><div class="wrap">
+  <div class="intro"><h2>Working demos, not just pictures</h2><p>These are concept projects, not paid client work. The businesses, products and prices are invented.</p></div>
+  <div id="projects"></div>
+</div></section>
+
+<section class="band offer" id="services"><div class="wrap">
+  <div><h2>Start with the Order-Ready Setup</h2><p class="price">TT$450</p><p>Introductory price for the first three customers, paid before work starts. Finished within 5 days of receiving your photos and prices.</p><a class="btn blue" href="#talk">Ask about a setup</a></div>
+  <ul><li>WhatsApp Business profile with your hours and location</li><li>Catalogue with up to 20 products, using your photos</li><li>Automatic greeting and away message</li><li>Five saved replies for your most common questions</li><li>Google Business Profile, if your business qualifies</li><li>30-minute handover and 7 days of small fixes</li></ul>
+</div></section>
+
+<section class="band"><div class="wrap"><h2 style="margin-bottom:32px">When you're ready for more</h2><div class="svc">
+  <div><h3>Business website</h3><p>A fast page or small site with your services, prices and an enquiry form.</p><span>Quoted first</span></div>
+  <div><h3>Stock and sales records</h3><p>A clean product list, opening count, sales log and reorder alerts, with training.</p><span>Quoted first</span></div>
+  <div><h3>Monthly content</h3><p>Branded graphics and simple video edits made from your own photos and clips.</p><span>Quoted first</span></div>
+</div></div></section>
+
+<section class="band steps hunt" id="process"><button class="bulb" type="button" aria-label="Hidden light 2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a14 14 0 0 1 8 25c-2 2-3 3-3 6H19c0-3-1-4-3-6a14 14 0 0 1 8-25M19 39h10v4H19z" fill="#ffe58f"/></svg></button><div class="wrap"><h2>How it works</h2><ol><li><b>Talk</b>Tell us what takes up your time. If we can't help, we'll say so.</li><li><b>Agree</b>You get the price and a written list of what's included.</li><li><b>Build</b>Work starts once payment or the agreed deposit is in.</li><li><b>Hand over</b>We show you how to use it. The accounts stay in your name.</li></ol></div></section>
+
+<section class="band talk hunt" id="talk"><button class="bulb" type="button" aria-label="Hidden light 3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a14 14 0 0 1 8 25c-2 2-3 3-3 6H19c0-3-1-4-3-6a14 14 0 0 1 8-25M19 39h10v4H19z" fill="#ffe58f"/></svg></button><div class="wrap">
+  <div><h2>What do customers keep asking you?</h2><p>Tell us a little about your business. Lumina Tech is a new, independent business run by one person, so you deal directly with whoever does the work.</p></div>
+  <form id="form"><label>Your name<input id="name" required autocomplete="name"></label><label>Business and what you sell<input id="biz" required></label><label>What do you need?<select id="need"><option>Order-Ready Setup</option><option>Business website</option><option>Stock and sales records</option><option>Monthly content</option><option>Not sure yet</option></select></label><label>Anything else?<textarea id="extra" rows="3"></textarea></label><button class="btn" id="send">Continue on WhatsApp</button><p style="margin:0;font-size:15px">This opens WhatsApp with your message typed. You press send.</p></form>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#top" style="margin:0 auto 0 0"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 6h16v36h34v16H8z" fill="#fff"/><path d="M30 36V6a30 30 0 0 1 30 30z" fill="#ffe58f"/></svg>Lumina Tech</a><a href="https://wa.me/18687249802">WhatsApp 868-724-9802</a><span>Trinidad and Tobago</span></div></footer>
+<div id="dark" aria-hidden="true"></div>
+<div id="game" hidden><span id="score" role="status"></span><button class="btn" type="button" id="lights">Turn the lights on</button></div>
+<script>
+{
+// Business WhatsApp number: country code and number, digits only. Also change it in the footer link.
+const WHATSAPP = '18687249802';
+
+const projects = [
+  ['order-ready', 'Order-ready messaging', 'Sugar Apple Bakes, invented bakery', 'Tap a question and see the saved reply, then order from the catalogue. This is the setup we sell first.'],
+  ['bookshop', 'Online bookstore', 'Fern & Foil, invented bookshop', 'Filter the shelf, fill a bag and turn it into one clear WhatsApp order. Includes a form for special requests.'],
+  ['clinic', 'Doctor\'s office booking', 'Poui Tree Family Clinic, invented clinic', 'Patients pick a visit type, day and time, see the fee first, and get a list of what to bring.'],
+  ['stock', 'Shop stock tracker', 'Corner shop, sample figures', 'Record sales and deliveries, see what needs reordering and export the list to Excel.']
+];
+document.getElementById('projects').innerHTML = projects.map(([f, title, who, text]) => `<article class="proj"><a class="pic" href="demos/${f}.html" tabindex="-1" aria-hidden="true"><img src="screenshots/${f}-showcase.png" width="1600" height="1000" loading="lazy" alt=""></a><div><p class="tag">Concept project: ${who.replace('&', '&amp;')}</p><h3>${title}</h3><p>${text}</p><a href="demos/${f}.html">Open the ${title.toLowerCase()} demo</a></div></article>`).join('');
+
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const moving = () => root.dataset.motion === 'on';
+let foundAll = false;
+
+// Contact form
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const text = `Hi Lumina Tech, I'm ${$('name').value}.\nBusiness: ${$('biz').value}\nI need: ${$('need').value}${$('extra').value ? '\n' + $('extra').value : ''}${foundAll ? '\nP.S. I found all three hidden lights.' : ''}`;
+  open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+};
+
+// Live phone. Add ?shop=Name to the address to open the page with a business name already on it.
+const cleanName = s => (s || '').replace(/\s+/g, ' ').trim().slice(0, 28);
+let shop = cleanName(new URLSearchParams(location.search).get('shop')), run = 0;
+async function play() {
+  const me = ++run, name = shop || 'Your Business'; // a newer run cancels this one
+  $('shopname').textContent = name; $('initial').textContent = [...name][0].toUpperCase(); $('log').replaceChildren();
+  const chat = [
+    ['me', 'Good morning!'],
+    ['', `Good morning and welcome to ${name}! Tap Catalogue to see photos and prices.`, 'Automatic greeting'],
+    ['me', 'Nice! Do you deliver?'],
+    ['', 'Yes, we do. Send your area and we will confirm the cost and day.', 'Saved reply'],
+    ['me', 'Order:\n2 x Gift box\nTotal: TT$240'],
+    ['', 'Got it, thank you! We will confirm your order shortly.', 'Saved reply']
+  ];
+  for (const [who, text, label] of chat) {
+    if (moving()) await new Promise(r => setTimeout(r, who ? 900 : 1300));
+    if (me !== run) return;
+    const d = document.createElement('div'); d.className = who;
+    if (label) { const s = document.createElement('small'); s.textContent = label; d.append(s); }
+    d.append(text); $('log').append(d); $('log').scrollTop = 1e6; // text only, so a typed name can't run as code
+  }
+}
+$('shop').value = shop;
+$('try').onsubmit = e => { e.preventDefault(); shop = cleanName($('shop').value); play(); $('log').scrollIntoView({block:'nearest'}); };
+$('share').onclick = async () => {
+  const name = cleanName($('shop').value);
+  if (!name) { $('share').textContent = 'Type a business name first'; $('shop').focus(); return; }
+  const url = location.href.split(/[?#]/)[0] + '?shop=' + encodeURIComponent(name);
+  try { await navigator.clipboard.writeText(url); $('share').textContent = 'Link copied'; } catch { prompt('Copy this link:', url); }
+};
+$('shop').oninput = () => $('share').textContent = 'Copy a link with this name';
+const motionLabel = () => $('motion').textContent = moving() ? 'Turn animations off' : 'Turn animations on';
+$('motion').onclick = () => { root.dataset.motion = moving() ? 'off' : 'on'; try { localStorage.setItem('lumina-motion', root.dataset.motion); } catch {} motionLabel(); play(); };
+motionLabel(); play();
+
+// Easter egg: pull the cord, then find three hidden lights by torchlight
+const bulbs = [...document.querySelectorAll('.bulb')];
+const aim = (x, y) => { $('dark').style.setProperty('--x', x + 'px'); $('dark').style.setProperty('--y', y + 'px'); };
+const score = () => { const n = bulbs.filter(b => b.classList.contains('lit')).length; $('score').textContent = `${n} of 3 hidden lights found. Scroll and search.`; return n; };
+function lights(on, won) {
+  root.classList.toggle('out', !on);
+  $('cord').setAttribute('aria-label', on ? 'Pull the cord to turn the lights off' : 'Pull the cord to turn the lights on');
+  if (!on) { bulbs.forEach(b => b.classList.remove('lit')); score(); $('lights').textContent = 'Turn the lights on'; $('game').hidden = false; }
+  else if (won) { $('score').textContent = 'You found all three. Nicely spotted!'; $('lights').textContent = 'Close'; }
+  else $('game').hidden = true;
+}
+$('cord').onclick = e => { const b = $('cord').getBoundingClientRect(); aim(e.clientX || b.left, (e.clientY || b.bottom) + 60); lights(root.classList.contains('out')); };
+$('lights').onclick = () => { lights(true); $('cord').focus({preventScroll:true}); };
+bulbs.forEach(b => {
+  b.onclick = () => { b.classList.add('lit'); if (score() === 3) { foundAll = true; lights(true, true); $('lights').focus(); } };
+  b.onfocus = () => { const r = b.getBoundingClientRect(); aim(r.left + 30, r.top + 30); };
+});
+addEventListener('pointermove', e => aim(e.clientX, e.clientY));
+addEventListener('touchmove', e => aim(e.touches[0].clientX, e.touches[0].clientY), {passive:true});
+addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('out')) lights(true); });
+}</script>
+</body>
+</html>

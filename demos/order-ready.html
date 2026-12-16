@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Order-ready messaging demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--ink:#2a1420;--rose:#f7b7c5;--berry:#a3164c;--leaf:#0d6b4f}
+body{background:var(--rose);color:var(--ink);font:17px/1.5 Figtree,"Segoe UI",sans-serif}
+h1,h2{margin:0;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(40px,5vw,68px)}h2{font-size:23px}
+main{max-width:1200px;margin:auto;padding:clamp(28px,4vw,64px) max(4vw,16px);display:grid;grid-template-columns:1fr 410px;gap:clamp(28px,6vw,96px);align-items:center}
+.lead{font-size:20px;max-width:30em;margin:20px 0 28px}
+.parts{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.parts li{padding:14px 0 14px 18px;border-bottom:1px solid rgb(42 20 32/.3);position:relative}
+.parts li.on{background:#fff;border-radius:10px}
+.parts b{display:block}
+.phone{background:#1b1216;border-radius:44px;padding:12px;box-shadow:0 34px 60px -24px rgb(90 10 45/.7)}
+.screen{height:700px;border-radius:33px;overflow:hidden;background:#f5ece2;display:flex;flex-direction:column;position:relative}
+.top{background:var(--leaf);color:#fff;padding:16px 16px 12px;display:flex;gap:12px;align-items:center}
+.top svg{width:46px;flex:none;border-radius:50%}.top b{display:block;font-size:18px;line-height:1.2}.top span{font-size:14px}
+.top button{margin-left:auto;flex:none;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid #fff;background:transparent;font-weight:700}
+.log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:9px}
+.b{max-width:84%;padding:9px 13px;border-radius:4px 14px 14px 14px;background:#fff;white-space:pre-line;align-self:flex-start;font-size:16px;line-height:1.42;overflow-wrap:anywhere}
+.b.me{align-self:flex-end;background:#cdeec3;border-radius:14px 4px 14px 14px}
+.b small{display:block;color:var(--leaf);font-size:13px;font-weight:700}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#fff}
+.quick button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--leaf);background:#fff;color:var(--leaf);font-weight:700;font-size:15px}
+.quick button:hover{background:#e3f4ee}
+.cat{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column}
+.items{flex:1;overflow:auto;padding:6px 16px}
+.it{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #eee0e4}
+.it svg{width:84px;border-radius:12px;display:block}.it b{display:block;line-height:1.2}.it span{font-size:15px}
+.it button{width:44px;height:44px;border-radius:50%;border:0;background:var(--leaf);color:#fff;font-size:22px}
+.go{margin:12px 16px 18px;min-height:52px;border-radius:99px;border:0;background:var(--berry);color:#fff;font-weight:800}
+@media(max-width:920px){main{grid-template-columns:minmax(0,1fr)}.phone{width:min(410px,100%);margin:auto;order:-1}.screen{height:610px}}
+</style>
+</head>
+<body>
+<div class="ribbon"><span>Demo by Lumina Tech. Sugar Apple Bakes is invented. Nothing is sent.</span><a href="../index.html#work">Back to all demos</a></div>
+<main>
+  <section>
+    <h1>Every question answered, even while you're baking.</h1>
+    <p class="lead">This is what an Order-Ready Setup feels like to your customer. Tap a question on the phone, or open the catalogue and place an order.</p>
+    <ul class="parts" id="parts">
+      <li data-k="greet"><b>Greeting message</b>New customers get a reply straight away.</li>
+      <li data-k="saved"><b>Saved replies</b>Prices, delivery and payment answered the same way each time. The owner picks one and taps send.</li>
+      <li data-k="cat"><b>Product catalogue</b>Photos and prices in one place, so nobody has to ask.</li>
+      <li data-k="order"><b>Clear orders</b>Items, quantities and total arrive in one message.</li>
+    </ul>
+  </section>
+  <section class="phone" aria-label="Phone preview"><div class="screen">
+    <div class="top"><svg viewBox="0 0 46 46" aria-hidden="true"><path fill="#f7b7c5" d="M0 0h46v46H0z"/><path d="M9 25h28l-4 14H13z" fill="#a3164c"/><path d="M8 25c0-8 6-9 8-9 1-6 13-6 14 0 2 0 8 1 8 9z" fill="#fff7ea"/><circle cx="23" cy="10" r="4" fill="#0d6b4f"/></svg><div><b>Sugar Apple Bakes</b><span>Business account</span></div><button id="open">Catalogue</button></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="quick" id="quick"></div>
+    <div class="cat" id="cat" hidden><div class="top"><div><b>Catalogue</b><span>Tap + to add</span></div><button id="back">Back</button></div><div class="items" id="items"></div><button class="go" id="send">Choose an item</button></div>
+  </div></section>
+</main>
+<script src="demo.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const menu = [['Coconut sweet bread','Whole loaf',45,'#e7b56b','#a9682a'],['Guava cheesecake','Serves 8',220,'#f6d9b8','#d8365e'],['Black cake','1 lb, order 3 days ahead',180,'#5a2b22','#2f130f'],['Cupcakes','Box of 6',90,'#f7b7c5','#a3164c'],['Cassava pone','Tray of 9',75,'#c98645','#82491c']];
+const cart = {};
+const replies = {
+  'How much?':['Saved reply: prices','Prices start at TT$45 for sweet bread and TT$90 for a box of 6 cupcakes. Tap Catalogue to see everything with photos.'],
+  'Do you deliver?':['Saved reply: delivery','Yes. Delivery is TT$40 between Arima and Port of Spain, Tuesday to Saturday. Pickup is free.'],
+  'How do I pay?':['Saved reply: payment','Bank transfer or cash on pickup. We confirm your order once payment or a 50% deposit is in.']
+};
+function light(k) { document.querySelectorAll('#parts li').forEach(l => l.classList.toggle('on', l.dataset.k === k)); }
+function bubble(text, who, label) {
+  const d = document.createElement('div'); d.className = 'b ' + (who || '');
+  if (label) { const s = document.createElement('small'); s.textContent = label; d.append(s); }
+  d.append(text); $('log').append(d); $('log').scrollTop = 1e6;
+}
+$('quick').innerHTML = Object.keys(replies).map(q => `<button>${q}</button>`).join('');
+$('quick').onclick = e => { const r = replies[e.target.textContent]; if (!r) return; bubble(e.target.textContent, 'me'); setTimeout(() => { bubble(r[1], '', r[0]); light('saved'); }, 450); };
+const total = () => Object.entries(cart).reduce((s, [i, n]) => s + menu[i][2] * n, 0);
+function items() {
+  $('items').innerHTML = menu.map(([n, d, p, a, b], i) => `<div class="it"><svg viewBox="0 0 84 72" aria-hidden="true"><path fill="#fdeff2" d="M0 0h84v72H0z"/><ellipse cx="42" cy="58" rx="32" ry="6" fill="#e3c3cb"/><path d="M16 32h52v18q-26 14-52 0z" fill="${a}"/><ellipse cx="42" cy="32" rx="26" ry="10" fill="${b}"/><path d="M24 31q8-6 18-6" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><b>${n}</b><span>${d}<br><strong>${money(p)}</strong>${cart[i] ? ` · ${cart[i]} added` : ''}</span></div><button data-i="${i}" aria-label="Add ${n}">+</button></div>`).join('');
+  $('send').textContent = total() ? `Send order · ${money(total())}` : 'Choose an item';
+}
+$('items').onclick = e => { const i = e.target.dataset.i; if (i === undefined) return; cart[i] = (cart[i] || 0) + 1; items(); };
+$('open').onclick = () => { items(); $('cat').hidden = false; light('cat'); };
+$('back').onclick = () => $('cat').hidden = true;
+$('send').onclick = () => { if (!total()) return;
+  bubble('Order:\n' + Object.entries(cart).map(([i, n]) => `${n} x ${menu[i][0]}`).join('\n') + `\nTotal: ${money(total())}`, 'me');
+  for (const k in cart) delete cart[k]; $('cat').hidden = true; light('order');
+  setTimeout(() => bubble('Got it, thank you! Would you like pickup or delivery, and for what day?', '', 'Saved reply: order received'), 500); };
+bubble('Hi, good morning!', 'me');
+bubble('Good morning and welcome to Sugar Apple Bakes! Tap Catalogue for photos and prices, or ask us anything. We reply in person from 8 am to 5 pm.', '', 'Automatic greeting');
+bubble('Do you deliver?', 'me');
+bubble(replies['Do you deliver?'][1], '', replies['Do you deliver?'][0]);
+light('greet');
+}
+</script>
+</body>
+</html>

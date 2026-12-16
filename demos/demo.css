@@ -1,0 +1,25 @@
+/* Shared by every demo: reset, the "this is a demo" ribbon, and the message dialog. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+img,svg{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+
+.ribbon{display:flex;gap:6px 20px;flex-wrap:wrap;justify-content:space-between;padding:10px max(5vw,16px);background:#14110f;color:#fff;font:500 14px/1.5 Inter,system-ui,sans-serif}
+.ribbon a{color:#fff;text-underline-offset:3px}
+
+dialog.msg{border:0;border-radius:18px;padding:26px;width:min(440px,calc(100vw - 32px));background:#fff;color:#14110f;font:16px/1.5 Inter,system-ui,sans-serif}
+dialog.msg::backdrop{background:rgb(20 17 15/.6)}
+.msg h2{margin:0 0 6px;font:700 22px/1.2 Inter,system-ui,sans-serif}
+.msg p{margin:0 0 14px}
+.msg pre{margin:0 0 16px;padding:14px;border-radius:4px 14px 14px 14px;background:#e3f6dc;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg div{display:flex;gap:10px;flex-wrap:wrap}
+.msg button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #14110f;background:#fff;font-weight:600}
+.msg button:first-child{background:#14110f;color:#fff}
+
+/* Stop movement for people who ask their device for less of it.
+   A page whose movement is part of the design opts out with <html data-keep-motion>. */
+@media(prefers-reduced-motion:reduce){:root:not([data-keep-motion]) *{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

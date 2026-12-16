@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Poui Tree clinic demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--ink:#2b1d45;--lilac:#d8cdf4;--pink:#c93a78;--pale:#f3effc;--line:#c9bde8}
+body{background:#fff;color:var(--ink);font:17px/1.55 "Albert Sans","Segoe UI",sans-serif}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(42px,5.4vw,74px)}h2{font-size:clamp(32px,3.6vw,48px)}h3{font-size:22px;letter-spacing:-.015em}
+.band{padding:clamp(40px,5vw,80px) max(5vw,16px)}.wrap{max-width:1180px;margin:auto}
+header{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:14px max(5vw,16px);background:var(--lilac)}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;letter-spacing:-.02em;margin-right:auto}.brand svg{width:34px}
+header a{color:inherit;padding:10px 0;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:12px;background:var(--pink);color:#fff;font-weight:600;font-size:17px;text-decoration:none}.btn:hover{background:#9f2459}.btn:disabled{background:#8c839c;cursor:not-allowed}
+.hero{background:var(--lilac);padding-top:clamp(16px,3vw,40px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(20px,4vw,56px);align-items:end}
+.hero p{font-size:20px;max-width:27em;margin:18px 0 26px}.txt{padding-bottom:clamp(28px,5vw,76px)}.hero svg.pic{display:block;width:100%}
+.help{background:var(--ink);color:#fff;padding:14px max(5vw,16px);text-align:center}
+.book{display:grid;grid-template-columns:1fr 360px;gap:clamp(24px,5vw,72px);align-items:start}.book>div>h2{margin-bottom:28px}
+fieldset{border:0;margin:0 0 32px;padding:0}legend{font-size:20px;font-weight:700;padding:0;margin-bottom:12px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc button,.grid button{border:2px solid var(--line);border-radius:12px;background:#fff}
+.svc button{text-align:left;padding:16px 18px;display:flex;flex-direction:column;gap:3px}.svc b{font-size:18px}.svc span{color:#5b4d75}.svc strong{margin-top:auto;padding-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.grid button{min-height:52px;font-weight:600;padding:6px}
+.svc button:hover,.grid button:not(:disabled):hover{border-color:var(--ink)}
+[aria-pressed=true]{background:var(--ink)!important;color:#fff;border-color:var(--ink)!important}[aria-pressed=true] span{color:#ddd3f5}
+.grid button:disabled{background:#f2f0f5;color:#75708a;border-color:#e6e2ee;text-decoration:line-through;cursor:not-allowed}
+.sum{position:sticky;top:16px;background:var(--pale);border-radius:18px;padding:26px}
+dl{margin:16px 0;display:grid;gap:10px}dl div{display:flex;justify-content:space-between;gap:16px}dt{color:#5b4d75}dd{margin:0;font-weight:600;text-align:right}
+.fee{font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1}
+label{display:block;font-weight:600;margin:16px 0}input{display:block;width:100%;min-height:50px;margin-top:6px;padding:8px 12px;border:2px solid #8f80b5;border-radius:10px;background:#fff;font-size:17px}
+.sum .btn{width:100%}.sum p{margin:14px 0 0;font-size:15px;color:#4d4066}
+.info{background:#f8d3e2}.info .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px)}
+.info ul{margin:20px 0 0;padding:0;list-style:none}.info li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgb(43 29 69/.28)}
+#open{font-weight:600;margin:16px 0 0}
+@media(max-width:880px){.hero .wrap,.book,.info .wrap{grid-template-columns:minmax(0,1fr)}.txt{padding-bottom:0}.sum{position:static}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}header a{display:none}}
+</style>
+</head>
+<body>
+<div class="ribbon"><span>Demo by Lumina Tech. Poui Tree Family Clinic and its fees are invented.</span><a href="../index.html#work">Back to all demos</a></div>
+<header><span class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M15 18h4v14h-4z" fill="#2b1d45"/><g fill="#c93a78"><circle cx="17" cy="9" r="7"/><circle cx="9" cy="15" r="6"/><circle cx="25" cy="15" r="6"/></g><path d="M17 8v8M13 12h8" stroke="#fff" stroke-width="2.6"/></svg>Poui Tree Family Clinic</span><a href="#book">Book a visit</a><a href="#info">Hours and what to bring</a></header>
+<main>
+<section class="band hero"><div class="wrap">
+  <div class="txt"><h1>See a doctor without the long wait.</h1><p>Choose a time that suits you and know the fee before you come. For adults, children and grandparents.</p><a class="btn" href="#book">Book a visit</a></div>
+  <svg class="pic" viewBox="0 0 620 420" role="img" aria-label="A small white clinic beside a pink poui tree in bloom">
+    <circle cx="112" cy="96" r="50" fill="#fff4d6"/><path d="M0 300q110-96 230-40t210-34 180 40v154H0z" fill="#b7a5e2"/><path d="M0 350q160-34 320-12t300-10v92H0z" fill="#8f9f5f"/><path d="M0 380q200-22 620-4v46H0z" fill="#748546"/>
+    <path d="M74 216h286v150H74z" fill="#fff"/><path d="M268 216h92v150h-92z" fill="#e8e0f5"/><path d="M52 218l44-62h246l40 62z" fill="#c93a78"/><path d="M268 218l20-62h54l40 62z" fill="#9f2459"/>
+    <path d="M102 248h62v52h-62zM284 248h52v52h-52z" fill="#8fc6d4"/><path d="M102 248h62l-36 52h-26zM284 248h52l-30 52h-22z" fill="#c4e6ec"/><path d="M98 300h70v7H98zM280 300h60v7h-60z" fill="#c9bde8"/>
+    <path d="M190 262h54v104h-54z" fill="#2b1d45"/><circle cx="235" cy="316" r="3.500" fill="#fff"/><path d="M178 250h78l-8-18h-62z" fill="#e6a3c0"/><circle cx="217" cy="188" r="20" fill="#fff"/><path d="M217 176v24M205 188h24" stroke="#c93a78" stroke-width="7"/>
+    <path d="M186 366h62l26 54H160z" fill="#e9dfc9"/><ellipse cx="478" cy="376" rx="118" ry="13" fill="#5d6d35"/>
+    <path d="M462 374c12-60 8-104-6-150l18-6 12 60 34-72 14 8c-34 58-42 104-34 160z" fill="#5a3b3f"/><path d="M484 374c2-50 14-98 50-160l-14-8-34 72z" fill="#452b30"/>
+    <g fill="#b92f6b"><circle cx="412" cy="196" r="52"/><circle cx="556" cy="192" r="54"/><circle cx="490" cy="212" r="46"/></g>
+    <g fill="#e0669a"><circle cx="446" cy="140" r="62"/><circle cx="532" cy="134" r="62"/><circle cx="396" cy="178" r="42"/><circle cx="578" cy="172" r="36"/></g>
+    <g fill="#f3a0c2"><circle cx="430" cy="112" r="36"/><circle cx="498" cy="92" r="42"/><circle cx="392" cy="160" r="20"/><circle cx="552" cy="112" r="24"/></g>
+    <g fill="#f3a0c2"><ellipse cx="402" cy="372" rx="9" ry="4"/><ellipse cx="446" cy="384" rx="9" ry="4"/><ellipse cx="540" cy="372" rx="9" ry="4"/><ellipse cx="572" cy="390" rx="9" ry="4"/><ellipse cx="378" cy="394" rx="9" ry="4"/><ellipse cx="384" cy="290" rx="6" ry="4"/><ellipse cx="588" cy="266" rx="6" ry="4"/></g>
+  </svg>
+</div></section>
+<div class="help">This page is for routine visits. In an emergency, call 811 for an ambulance.</div>
+
+<section class="band" id="book"><div class="wrap book">
+  <div><h2>Book a visit</h2>
+    <fieldset><legend>What is the visit for?</legend><div class="svc" id="svc"></div></fieldset>
+    <fieldset><legend>Have you been here before?</legend><div class="grid" id="seen"></div></fieldset>
+    <fieldset><legend>Day</legend><div class="grid" id="day"></div></fieldset>
+    <fieldset style="margin:0"><legend>Time</legend><div class="grid" id="time"></div></fieldset>
+  </div>
+  <form class="sum" id="form"><h2>Your visit</h2><dl id="dl"></dl><div class="fee" id="fee"></div>
+    <label>Patient's name<input id="name" required autocomplete="off"></label><label>Phone number<input id="phone" type="tel" required autocomplete="off" placeholder="868 555 0100"></label>
+    <button class="btn" id="go">Request this time</button><p>Please keep medical details for the doctor. The clinic only needs your name, number and visit type to book.</p></form>
+</div></section>
+
+<section class="band info" id="info"><div class="wrap">
+  <div><h2>Opening hours</h2><p id="open"></p><ul id="hours"></ul></div>
+  <div><h2>What to bring</h2><p id="for" style="font-weight:600;margin:16px 0 0"></p><ul id="bring"></ul></div>
+</div></section>
+</main>
+<script src="demo.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+// To change the clinic, edit these lists: [name, description, fee, what to bring]
+const svc = [
+  ['Doctor visit', 'You feel unwell or have a concern. 20 minutes.', 300, ['Photo ID', 'List of medicines you take', 'Recent test results']],
+  ['Follow-up', 'Review results or treatment. 15 minutes.', 200, ['Photo ID', 'New test results', 'Medicines you were given']],
+  ['Child visit', 'For patients under 16, with a guardian. 20 minutes.', 250, ['Guardian\'s photo ID', 'Child\'s immunisation card', 'List of medicines']],
+  ['Full check-up', 'A longer visit to go over your general health. 40 minutes.', 450, ['Photo ID', 'List of medicines you take', 'Past test results', 'Glasses, if you wear them']]
+];
+const seen = ['New patient', 'Returning'];
+const week = ['8:00 am', '9:20 am', '10:40 am', '1:00 pm', '2:20 pm', '3:40 pm'], sat = week.slice(0, 3);
+const days = []; for (let n = new Date(), i = 1; days.length < 6; i++) { const d = new Date(n.getFullYear(), n.getMonth(), n.getDate() + i); if (d.getDay()) days.push(d); } // closed Sundays
+const label = d => d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
+const s = {svc:0, seen:0, day:0, time:null};
+const slots = d => days[d].getDay() === 6 ? sat : week;
+const taken = (d, t) => (days[d].getDate() + t * 2) % 5 === 0; // sample pattern standing in for a real calendar
+const btn = (k, i, html, off) => `<button type="button" data-k="${k}" data-i="${i}" aria-pressed="${s[k] === i}" ${off ? 'disabled' : ''}>${html}</button>`;
+function draw() {
+  const v = svc[s.svc];
+  $('svc').innerHTML = svc.map((x, i) => btn('svc', i, `<b>${x[0]}</b><span>${x[1]}</span><strong>${money(x[2])}</strong>`)).join('');
+  $('seen').innerHTML = seen.map((x, i) => btn('seen', i, x)).join('');
+  $('day').innerHTML = days.map((d, i) => btn('day', i, label(d))).join('');
+  $('time').innerHTML = slots(s.day).map((t, i) => btn('time', i, t, taken(s.day, i))).join('');
+  $('dl').innerHTML = [['Visit', v[0]], ['Patient', seen[s.seen]], ['Day', label(days[s.day])], ['Time', s.time === null ? 'Choose a time' : slots(s.day)[s.time]]].map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+  $('fee').textContent = money(v[2]); $('go').disabled = s.time === null;
+  $('for').textContent = `For: ${v[0].toLowerCase()}`;
+  $('bring').innerHTML = v[3].map(x => `<li>${x}</li>`).join('');
+}
+document.querySelector('.book').addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  const {k, i} = b.dataset; s[k] = +i;
+  if (k === 'day' && s.time !== null && (!slots(s.day)[s.time] || taken(s.day, s.time))) s.time = null; // that time isn't free on the new day
+  draw(); document.querySelector(`[data-k="${k}"][data-i="${i}"]`)?.focus({preventScroll:true});
+});
+$('form').onsubmit = e => { e.preventDefault(); showMessage('Your request is ready', `Hello Poui Tree Family Clinic, I would like to book:\n${svc[s.svc][0]} (${seen[s.seen].toLowerCase()})\n${label(days[s.day])} at ${slots(s.day)[s.time]}\nPatient: ${$('name').value}\nPhone: ${$('phone').value}\nFee: ${money(svc[s.svc][2])}\n\nPlease confirm.`); };
+const now = new Date(), wd = now.getDay(), hr = now.getHours(), open = (wd > 0 && wd < 6 && hr >= 8 && hr < 16) || (wd === 6 && hr >= 8 && hr < 12);
+$('open').textContent = open ? 'Open now' : 'Closed now. You can still request a time.';
+$('hours').innerHTML = [['Monday to Friday', '8 am to 4 pm'], ['Saturday', '8 am to 12 noon'], ['Sunday and public holidays', 'Closed']].map(r => `<li><span>${r[0]}</span><strong>${r[1]}</strong></li>`).join('');
+draw();
+}
+</script>
+</body>
+</html>

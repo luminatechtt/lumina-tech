@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shop stock tracker demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--ink:#1c1b17;--mango:#ffb52e;--red:#b3261e;--line:#ddd8cc}
+body{background:#fff;color:var(--ink);font:16px/1.5 "Public Sans","Segoe UI",sans-serif}
+h1,h2{margin:0;letter-spacing:-.02em;line-height:1.1}h1{font-size:clamp(28px,3.4vw,42px)}h2{font-size:22px}
+.head{background:var(--mango);padding:24px max(4vw,16px)}.wrap{max-width:1240px;margin:auto}
+.top{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between}.top p{margin:4px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:2px solid var(--ink)}
+.figs div{padding:14px 16px 0 0}.figs div+div{padding-left:18px;border-left:1px solid var(--ink)}.figs b{display:block;font-size:clamp(25px,3.6vw,44px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:1fr 330px;gap:clamp(24px,4vw,56px);padding:28px max(4vw,16px) 64px;max-width:1340px;margin:auto;align-items:start}
+.btn{min-height:46px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:600}.btn.alt{background:transparent;color:var(--ink)}.btn:hover{background:#4b473a;color:#fff}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}.tools input{flex:1 1 220px}
+input,select{min-height:46px;padding:8px 12px;border:2px solid #8b8676;border-radius:8px;background:#fff;font-size:16px;width:100%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:13px 10px 13px 0;border-bottom:1px solid var(--line)}th{font-weight:600;color:#5d5848}.n{text-align:right}
+.lv{display:flex;align-items:center;gap:10px;min-width:150px}.lv i{flex:1;height:10px;border-radius:9px;background:#ece8de;overflow:hidden}.lv i::after{content:"";display:block;height:100%;width:var(--w);background:#2c7a4b;border-radius:9px}.low .lv i::after{background:var(--red)}.low .lv b{color:var(--red)}
+td small{display:block;color:#5d5848;font-size:14px}.low td small{color:var(--red);font-weight:600}
+aside{display:grid;gap:28px}aside form{display:grid;gap:12px;background:#fff3d9;border-radius:14px;padding:20px}label{display:grid;gap:5px;font-weight:600}
+ul{list-style:none;margin:8px 0 0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+#note{min-height:24px;margin:0;font-weight:600}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{order:-1}}
+@media(max-width:560px){.hide{display:none}.lv{min-width:104px}td,th{padding-right:8px}.figs div+div{padding-left:10px}.figs{font-size:14px;grid-template-columns:1fr 1fr}.figs div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--ink);padding-left:0;margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="ribbon"><span>Demo by Lumina Tech. Sample shop and figures. Your changes stay in this browser.</span><a href="../index.html#work">Back to all demos</a></div>
+<section class="head"><div class="wrap">
+  <div class="top"><div><h1>Corner shop stock</h1><p id="date"></p></div><div class="tools" style="margin:0"><button class="btn alt" id="csv">Export to Excel (CSV)</button><button class="btn alt" id="reset">Reset sample</button></div></div>
+  <div class="figs"><div>Sales recorded<b id="f1"></b></div><div>Profit on those sales<b id="f2"></b></div><div>Items to reorder<b id="f3"></b></div></div>
+</div></section>
+<main>
+  <section><div class="tools"><input id="q" type="search" placeholder="Find a product" aria-label="Find a product"><button class="btn alt" id="low" aria-pressed="false">Show reorder list</button></div>
+    <table><thead><tr><th>Product</th><th>In stock</th><th class="n hide">Cost</th><th class="n">Price</th></tr></thead><tbody id="rows"></tbody></table></section>
+  <aside>
+    <form id="form"><h2>Record stock</h2><label>Product<select id="item"></select></label><label>What happened?<select id="kind"><option value="sale">Sold</option><option value="in">Delivery received</option></select></label><label>Quantity<input id="n" type="number" min="1" max="999" step="1" value="1" required></label><button class="btn">Save</button><p id="note" role="status"></p></form>
+    <div><h2>Latest activity</h2><ul id="log"></ul></div>
+  </aside>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id), KEY = 'lumina-stock-demo';
+const cash = n => 'TT$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+// name, stock, reorder at, cost, price
+const seed = () => ({items:[['Rice, 2 kg',34,12,16,21],['Flour, 2 kg',9,15,13,17.5],['Cooking oil, 1 L',22,10,19,25],['Evaporated milk',48,24,6.5,8.5],['Red beans, 400 g',6,12,7,9.5],['Bottled water, 500 ml',72,36,2.5,5],['Dish soap',17,8,9,13],['Crackers',11,12,8,11],['Batteries, AA 4 pack',14,6,15,24]].map(([name,qty,min,cost,price]) => ({name,qty,min,cost,price})),
+  log:[['sale',5,24],['sale',0,6],['in',3,24],['sale',8,3],['sale',2,4]].map(([kind,i,n]) => ({kind,i,n}))});
+let db; try { db = JSON.parse(localStorage.getItem(KEY)); } catch {} if (!db?.items) db = seed();
+let lowOnly = false;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} };
+function draw() {
+  const sales = db.log.filter(l => l.kind === 'sale'), sum = f => sales.reduce((t, l) => t + f(db.items[l.i]) * l.n, 0), q = $('q').value.toLowerCase();
+  $('f1').textContent = cash(sum(i => i.price)); $('f2').textContent = cash(sum(i => i.price - i.cost)); $('f3').textContent = db.items.filter(i => i.qty <= i.min).length;
+  $('rows').innerHTML = db.items.filter(i => i.name.toLowerCase().includes(q) && (!lowOnly || i.qty <= i.min)).map(i => `<tr class="${i.qty <= i.min ? 'low' : ''}"><td>${i.name}<small>${i.qty <= i.min ? `Reorder now, limit is ${i.min}` : `Reorder at ${i.min}`}</small></td><td><div class="lv"><b>${i.qty}</b><i style="--w:${Math.min(100, i.qty / (i.min * 3) * 100)}%"></i></div></td><td class="n hide">${i.cost.toFixed(2)}</td><td class="n">${i.price.toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="4">No products match.</td></tr>';
+  $('log').innerHTML = db.log.slice(-6).reverse().map(l => `<li><span>${l.kind === 'sale' ? 'Sold' : 'Received'} ${l.n} × ${db.items[l.i].name}</span><b>${l.kind === 'sale' ? cash(l.n * db.items[l.i].price) : ''}</b></li>`).join('');
+}
+$('item').innerHTML = db.items.map((i, k) => `<option value="${k}">${i.name}</option>`).join('');
+$('date').textContent = new Date().toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+$('form').onsubmit = e => { e.preventDefault(); const i = +$('item').value, n = +$('n').value, kind = $('kind').value, it = db.items[i];
+  if (kind === 'sale' && n > it.qty) { $('note').textContent = `Only ${it.qty} left in stock.`; return; }
+  it.qty += kind === 'sale' ? -n : n; db.log.push({kind, i, n}); save(); draw(); $('note').textContent = `Saved. ${it.name}: ${it.qty} in stock.`; };
+$('q').oninput = draw;
+$('low').onclick = () => { lowOnly = !lowOnly; $('low').setAttribute('aria-pressed', lowOnly); $('low').textContent = lowOnly ? 'Show all products' : 'Show reorder list'; draw(); };
+$('reset').onclick = () => { db = seed(); save(); draw(); $('note').textContent = 'Sample restored.'; };
+$('csv').onclick = () => { const rows = [['Product','In stock','Reorder at','Cost','Price'], ...db.items.map(i => [i.name, i.qty, i.min, i.cost, i.price])];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n')], {type:'text/csv'})); a.download = 'stock.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+draw();
+}
+</script>
+</body>
+</html>
