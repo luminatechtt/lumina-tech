@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bakery order book demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--ink:#2a1420;--rose:#f7b7c5;--berry:#a3164c;--leaf:#0d6b4f;--line:#ecd3da}
+body{background:#fff;color:var(--ink);font:16px/1.5 Figtree,"Segoe UI",sans-serif}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}h1{font-size:clamp(30px,3.6vw,46px)}h2{font-size:21px}h3{font-size:18px}
+.head{background:var(--rose);padding:24px max(4vw,16px)}.wrap{max-width:1340px;margin:auto}.head p{margin:4px 0 0}
+.top{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:2px solid var(--ink)}
+.figs div{padding:14px 16px 0 0}.figs div+div{padding-left:18px;border-left:1px solid var(--ink)}.figs b{display:block;font-size:clamp(24px,3.4vw,42px);line-height:1.15;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.btn{min-height:46px;padding:0 18px;border-radius:99px;border:2px solid var(--berry);background:var(--berry);color:#fff;font-weight:600}.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.alt:hover{color:#fff;background:var(--ink)}
+main{padding:28px max(4vw,16px) 64px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.col>h2{display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:3px solid var(--berry)}
+.card{padding:16px 0;border-bottom:1px solid var(--line)}.card p{margin:3px 0}.card .line{display:flex;justify-content:space-between;gap:12px}
+.due{font-weight:600}.due.today{color:var(--berry)}.owe{color:var(--berry);font-weight:600}.paid{color:var(--leaf);font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.acts button{min-height:44px;padding:0 16px;font-size:15px}
+.none{padding:16px 0;margin:0;color:#6d4f5c}
+form{display:grid;grid-template-columns:1.2fr 1.4fr .6fr 1fr .9fr auto;gap:14px;align-items:end;background:#fdeef2;border-radius:16px;padding:20px;margin-bottom:34px}form h2,form p{grid-column:1/-1;margin:0}
+label{display:grid;gap:5px;font-weight:600}input,select{min-height:46px;width:100%;padding:8px 12px;border:1.5px solid #94707e;border-radius:10px;background:#fff;font-size:16px}
+#note{min-height:24px;font-weight:600}
+@media(max-width:1000px){form{grid-template-columns:1fr 1fr}.board{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.figs{grid-template-columns:1fr 1fr}.figs div+div{padding-left:12px}.figs div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--ink);padding-left:0;margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="ribbon"><span>Demo by Lumina Tech. Sugar Apple Bakes and its orders are invented. Reloading resets it.</span><a href="../index.html#work">Back to all demos</a></div>
+<section class="head"><div class="wrap">
+  <div class="top"><div><h1>Sugar Apple Bakes orders</h1><p id="date"></p></div><button class="btn alt" id="csv">Export to Excel (CSV)</button></div>
+  <div class="figs"><div>Due today<b id="f1"></b></div><div>Orders in progress<b id="f2"></b></div><div>Still to collect<b id="f3"></b></div></div>
+</div></section>
+<main>
+  <div class="wrap"><form id="form"><h2>Add an order</h2><label>Customer<input id="who" required maxlength="40" autocomplete="off"></label><label>Item<select id="item"></select></label><label>Quantity<input id="n" type="number" min="1" max="99" value="1" required></label><label>Due<input id="due" type="date" required></label><label>Paid so far (TT$)<input id="paid" type="number" min="0" step="0.01" value="0" required></label><button class="btn">Add order</button><p id="note" role="status"></p></form>
+  <div class="board" id="board"></div></div>
+</main>
+<script src="demo.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const menu = [['Coconut sweet bread', 45], ['Guava cheesecake', 220], ['Black cake, 1 lb', 180], ['Cupcakes, box of 6', 90], ['Cassava pone, tray', 75]];
+const steps = [['New', 'Start baking'], ['Baking', 'Mark ready'], ['Ready', 'Hand over']];
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+// customer, menu item, quantity, days until due, paid, step (3 = handed over)
+let orders = [['Anika', 2, 2, 0, 360, 2], ['Marcus', 3, 4, 0, 180, 1], ['Mrs. Joseph', 1, 1, 1, 110, 1], ['Kerry-Ann', 0, 3, 2, 0, 0], ['Dev', 4, 2, 4, 75, 0]]
+  .map(([who, item, n, due, paid, step]) => ({who, item, n, due: day(due), paid, step}));
+const total = o => menu[o.item][1] * o.n, owes = o => total(o) - o.paid;
+const when = d => d === day(0) ? 'Due today' : d === day(1) ? 'Due tomorrow' : d < day(0) ? 'Overdue' : 'Due ' + new Date(d + 'T12:00').toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function card(o) {
+  const c = el('article', 'card'), top = el('div', 'line'), bottom = el('div', 'line'), acts = el('div', 'acts');
+  top.append(el('h3', '', o.who), el('span', 'due' + (o.due <= day(0) ? ' today' : ''), when(o.due)));
+  bottom.append(el('span', '', money(total(o))), owes(o) > 0 ? el('span', 'owe', `${money(owes(o))} to collect`) : el('span', 'paid', 'Paid in full'));
+  const next = el('button', 'btn', steps[o.step][1]);
+  next.onclick = () => {
+    if (o.step === 2 && owes(o) > 0) { $('note').textContent = `Collect ${money(owes(o))} from ${o.who} before handing over.`; $('note').scrollIntoView({block:'center'}); return; }
+    o.step++; $('note').textContent = o.step === 3 ? `${o.who}'s order was handed over.` : `${o.who}'s order moved to ${steps[o.step][0]}.`; draw();
+  };
+  acts.append(next);
+  if (owes(o) > 0) { const pay = el('button', 'btn alt', 'Mark paid'); pay.onclick = () => { o.paid = total(o); $('note').textContent = `${o.who} has paid in full.`; draw(); }; acts.append(pay); }
+  c.append(top, el('p', '', `${o.n} × ${menu[o.item][0]}`), bottom, acts); return c;
+}
+function draw() {
+  const open = orders.filter(o => o.step < 3);
+  $('f1').textContent = open.filter(o => o.due === day(0)).length; $('f2').textContent = open.length; $('f3').textContent = money(open.reduce((t, o) => t + owes(o), 0));
+  $('board').replaceChildren(...steps.map(([name], s) => {
+    const col = el('section', 'col'), list = open.filter(o => o.step === s).sort((a, b) => a.due.localeCompare(b.due)), h = el('h2', '', name);
+    h.append(el('span', '', list.length)); col.append(h, ...(list.length ? list.map(card) : [el('p', 'none', 'Nothing here right now.')])); return col;
+  }));
+}
+$('item').innerHTML = menu.map(([name, price], i) => `<option value="${i}">${name}, ${money(price)}</option>`).join('');
+$('date').textContent = new Date().toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+$('due').min = day(0); $('due').value = day(1);
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const o = {who: $('who').value.trim(), item: +$('item').value, n: +$('n').value, due: $('due').value, paid: +$('paid').value, step: 0};
+  if (!o.who) { $('note').textContent = 'Enter the customer\'s name.'; return; }
+  if (owes(o) < 0) { $('note').textContent = `This order only comes to ${money(total(o))}. Check the amount paid.`; return; }
+  orders.push(o); draw(); $('who').value = ''; $('n').value = 1; $('paid').value = 0; $('note').textContent = `Added. ${o.who}'s order comes to ${money(total(o))}.`;
+};
+$('csv').onclick = () => {
+  const safe = v => { v = String(v); return `"${(/^[=+\-@]/.test(v) ? "'" + v : v).replace(/"/g, '""')}"`; }; // stops typed text running as a formula in Excel
+  const rows = [['Customer', 'Item', 'Quantity', 'Due', 'Total', 'Paid', 'Status'], ...orders.map(o => [o.who, menu[o.item][0], o.n, o.due, total(o), o.paid, steps[o.step]?.[0] || 'Handed over'])];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(r => r.map(safe).join(',')).join('\r\n')], {type:'text/csv'})); a.download = 'orders.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+draw();
+}
+</script>
+</body>
+</html>
